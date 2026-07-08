@@ -39,8 +39,8 @@ pipeline {
         stage('Deploy to Kubernetes') {
     steps {
         sh """
-        kubectl apply -f deployment.yml
-        kubectl apply -f service.yml
+        kubectl apply -f k8s/deployment.yml
+        kubectl apply -f k8s/service.yml
 
         kubectl set image deployment/todo-app \
         todo-app=nagaprasadpadala/todo-py:${BUILD_NUMBER} \
