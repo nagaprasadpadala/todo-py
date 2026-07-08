@@ -47,7 +47,7 @@ pipeline {
         -n webapps
 
         kubectl rollout status deployment/todo-app -n webapps
-        sh "kubectl get svc -n webapps"
+        kubectl get svc -n webapps
         """
     }
 }
