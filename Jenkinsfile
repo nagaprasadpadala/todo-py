@@ -36,6 +36,21 @@ pipeline {
                 }
             }
         }
+        stage('Deploy to Kubernetes') {
+    steps {
+        sh """
+        kubectl apply -f deployment.yml
+        kubectl apply -f service.yml
+
+        kubectl set image deployment/todo-app \
+        todo-app=nagaprasadpadala/todo-py:${BUILD_NUMBER} \
+        -n webapps
+
+        kubectl rollout status deployment/todo-app -n webapps
+        sh "kubectl get svc -n webapps"
+        """
+    }
+}
 
     }
 }
